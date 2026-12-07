@@ -36,6 +36,13 @@ app.set("trust proxy", 1);
 
 app.use(passport.initialize());
 app.use(passport.session());
+app.use((req, res, next) => {
+    console.log("🔥 REQUEST RECEIVED");
+    console.log("Method:", req.method);
+    console.log("URL:", req.originalUrl);
+
+    next();
+});
 
 const authRoute = require("./routes/auth");
 const dishRoute = require("./routes/dish");
