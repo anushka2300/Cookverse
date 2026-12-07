@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './navbar';
 import Footer from './footer';
@@ -15,7 +15,7 @@ const HomePage = () => {
     navigate(`/${id}`);
   };
 
-  const getDish = async () => {
+  const getDish = useCallback(async () => {
     try {
       const res = await fetch(`https://cookverse.onrender.com/dish/getDish`);
       const output = await res.json();
@@ -28,10 +28,10 @@ const HomePage = () => {
       }
 
       setData(dishes);
-    } catch (err) {
+    } catch {
       console.log('error in fetching');
     }
-  };
+  }, [searchQuery]);
 
   const handleClick = () => {
     navigate('/generateRecipe');
@@ -39,7 +39,7 @@ const HomePage = () => {
 
   useEffect(() => {
     getDish();
-  }, [searchQuery]);
+  }, [getDish]);
 
   return (
     <>

@@ -8,8 +8,7 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { setUser } = useAuth();
-  const { fetchUser } = useAuth();
+  const { setUser, fetchUser } = useAuth();
   const navigate=useNavigate();
 
   const handleLogin = async () => {
@@ -39,7 +38,7 @@ const Login = () => {
   };
 
   const handleGoogleLogin = () => {
-  const popup = window.open(
+  window.open(
     'https://cookverse.onrender.com/auth/google',
     '_blank',
     'width=500,height=600'

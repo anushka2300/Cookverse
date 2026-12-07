@@ -23,10 +23,10 @@ const Signup = () => {
         body: JSON.stringify({ name, email, password })
       });
       if (!res.ok) throw new Error('Signup failed');
-      const user = await res.json();
+      await res.json();
       alert('Signup successful');
       navigate('/login')
-    } catch (err) {
+    } catch {
       alert('Signup failed');
     } finally {
       setIsLoading(false);

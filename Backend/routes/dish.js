@@ -4,7 +4,6 @@ const fileUpload = require('express-fileupload');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const cloudinary=require('../cloudinary');
-const { use } = require('passport');
 
 router.use(fileUpload({ useTempFiles: true }));
 
@@ -208,7 +207,7 @@ router.post('/save/:id',async(req,res)=>{
             } catch (e) {
               return res.status(400).json({ message: 'Invalid ingredients format' });
             }
-            parsedSteps = JSON.parse(steps); 
+            const parsedSteps = JSON.parse(steps);
         
          const id=req.params.id;
         const alreadySaved = await Dish.findOne({ user: id,strMeal: strMeal});
@@ -255,10 +254,6 @@ router.delete('/remove/:userId/:dishId', async (req, res) => {
   }
 });
  
-
-function parseName(ingredientList) {
-  return ingredientList.map(item => ({ name: item }));
-}
 
 router.get('/get/:userId/:dishId',async (req,res)=>{
  try{

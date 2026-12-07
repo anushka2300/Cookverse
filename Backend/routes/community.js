@@ -39,7 +39,7 @@ router.get('/getpost', async (req, res) => {
 
 router.post('/:id/like', async (req, res) => {
   try {
-    const post = await DishPost.findById(req.params.id);
+    const post = await Community.findById(req.params.id);
     const userId = req.body.userId;
 
     if (post.likes.includes(userId)) {

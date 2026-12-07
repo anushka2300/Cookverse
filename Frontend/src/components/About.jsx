@@ -1,21 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { ChefHat, Camera, Upload, Users, Shield, Zap, ArrowRight, CheckCircle, Target, Award } from 'lucide-react';
 import Footer from './footer';
-import { redirect, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 const About = () => {
-  const [activeTab, setActiveTab] = useState(0);
   const navigate=useNavigate();
-  const [isVisible, setIsVisible] = useState(false);
 
   const redirect=()=>{
     navigate('/')
   }
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-
 
   const features = [
     {
