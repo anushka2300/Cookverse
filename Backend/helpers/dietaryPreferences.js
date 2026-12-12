@@ -19,8 +19,6 @@ const STOCK_PATTERN =
 const VEGETARIAN_STOCK_PATTERN =
   /\b(?:vegetable|mushroom|kombu|seaweed|plant[- ]based|vegan)\b/i;
 
-const EGG_PATTERN = /\b(?:egg|eggs|albumen)\b/i;
-
 function normalizeDietaryPreference(value) {
   const preference =
     typeof value === "string"
