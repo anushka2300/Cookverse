@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const {
+  EGG_PATTERN,
   classifyRecipe,
   findNonVegetarianIngredients,
   matchesDietaryPreference,
@@ -41,4 +42,17 @@ test("normalizes the three supported preferences and rejects unknown values", ()
   assert.equal(normalizeDietaryPreference("non-vegetarian"), "non-vegetarian");
   assert.equal(normalizeDietaryPreference(""), "both");
   assert.equal(normalizeDietaryPreference("pescatarian"), null);
+});
+
+test("EGG_PATTERN matches egg ingredients without catching eggplant", () => {
+  for (const name of ["Egg", "2 eggs, beaten", "Egg yolk", "Albumen powder"]) {
+    assert.equal(EGG_PATTERN.test(name), true, name);
+  }
+  for (const name of ["Eggplant", "Eggless mayonnaise", "Paneer"]) {
+    assert.equal(EGG_PATTERN.test(name), false, name);
+  }
+});
+
+test("eggs do not make a recipe non-vegetarian", () => {
+  assert.equal(classifyRecipe([{ name: "Eggs" }, { name: "Onion" }]).type, "vegetarian");
 });
