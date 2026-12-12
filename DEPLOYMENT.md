@@ -33,10 +33,6 @@ detection and pantry recipe suggestions). Two optional backend variables tune it
 (default 45000). AI endpoints require a signed-in user and are rate limited to
 10 requests per minute per user.
 
-`ADMIN_EMAILS` is a comma-separated list of account emails allowed to manage the
-recipe catalog (`POST /dish/addDish`). When it is unset, that endpoint refuses
-every request.
-
 For the frontend Static Site, add a rewrite from `/*` to `/index.html` so
 client-side routes continue to work when opened directly or refreshed.
 

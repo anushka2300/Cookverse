@@ -18,7 +18,6 @@ const {
 const { RECIPE_SHAPE, recipeRules } = require("../helpers/recipePrompts");
 const { imageUploadMiddleware, takeSingleImage } = require("../middleware/imageUpload");
 const requireAuth = require("../middleware/requireAuth");
-const { requireAdmin } = require("../middleware/requireAdmin");
 const { createRateLimiter } = require("../middleware/rateLimit");
 const { generateJson, imagePart, sendAIError } = require("../services/aiService");
 const cloudinary = require("../cloudinary");
@@ -31,7 +30,7 @@ const limitAIRequests = createRateLimiter({
   message: "Too many AI requests. Please wait a minute and try again.",
 });
 
-router.post("/addDish", requireAdmin, async (req, res) => {
+router.post("/addDish", requireAuth("Sign in to add a dish"), async (req, res) => {
   try {
     const {
       strMeal,
