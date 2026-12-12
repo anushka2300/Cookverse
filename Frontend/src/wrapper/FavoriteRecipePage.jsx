@@ -28,7 +28,7 @@ const FavRecip = () => {
     }
 
     return (
-        <div className="page-section py-10 sm:py-14">
+        <div className="page-section site-container py-8 sm:py-10">
           <RecipeDetails recipe={result} />
         </div>
     );

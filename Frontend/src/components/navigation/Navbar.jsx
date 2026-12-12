@@ -42,11 +42,7 @@ const Navbar = () => {
           Cookverse
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>Discover</NavLink>
-          <NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>About</NavLink>
-          <NavLink to="/community" className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>Community</NavLink>
-        </div>
+       
 
         <div className="hidden items-center gap-3 lg:flex">
           <form onSubmit={handleSearch} className="relative">
@@ -76,6 +72,8 @@ const Navbar = () => {
           </form>}
           {isMobileMenuOpen && <div className="flex flex-col gap-1 pb-1">
             <NavLink to="/" end onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Discover</NavLink>
+            <NavLink to="/pantry" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Pantry</NavLink>
+            <NavLink to="/generateRecipe" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Image to recipe</NavLink>
             <NavLink to="/about" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">About</NavLink>
             <NavLink to="/community" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Community</NavLink>
             <NavLink to={user?._id ? `/saved/${user._id}` : '/login'} onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Favourites</NavLink>

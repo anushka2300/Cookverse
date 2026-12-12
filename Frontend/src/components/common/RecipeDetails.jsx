@@ -1,44 +1,61 @@
-import { ChefHat, Users } from 'lucide-react';
+import { ChefHat } from 'lucide-react';
+import useRecipeServings from '../../hooks/useRecipeServings';
+import NutritionPanel from './NutritionPanel';
+import RecipeSummaryCard from '../recipe/RecipeSummaryCard';
+import IngredientChecklist from '../recipe/IngredientChecklist';
+import InstructionList from '../recipe/InstructionList';
+import RecipeExtras from '../recipe/RecipeExtras';
 
-export default function RecipeDetails({ recipe }) {
+function RecipeImage({ recipe }) {
+  const image = recipe.strMealThumb || recipe.imageUrl;
+  const title = recipe.strMeal || recipe.name || 'Recipe';
+  return (
+    <div className="content-card overflow-hidden p-2">
+      {image ? (
+        <img src={image} alt={title} className="aspect-[4/3] w-full rounded-xl bg-stone-100 object-cover" />
+      ) : (
+        <div className="grid aspect-[4/3] w-full place-items-center rounded-xl bg-orange-50 text-orange-300">
+          <ChefHat size={44} aria-hidden="true" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Full recipe view: media and nutrition on the left, recipe on the right.
+ * @param media     Replaces the default recipe image (e.g. an upload card).
+ * @param header    Rendered above the summary card (e.g. identification notes).
+ * @param onSave    Shows a favourite button on the summary card.
+ */
+export default function RecipeDetails({ recipe, media, header, onSave, isSaving, isSaved }) {
+  const { servings, setServings, servingFactor } = useRecipeServings(recipe);
   const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
   const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
-  const title = recipe.strMeal || recipe.name || 'Recipe';
-  const image = recipe.strMealThumb || recipe.imageUrl;
+  const hasAISubstitutions = Array.isArray(recipe.substitutions) && recipe.substitutions.length > 0;
 
   return (
-    <article className="site-container max-w-5xl">
-      <header className="mb-8 grid gap-6 sm:grid-cols-[220px_1fr] sm:items-center">
-        {image && <img src={image} alt={title} className="aspect-square w-full rounded-2xl bg-stone-100 object-cover shadow-soft sm:size-56" />}
-        <div>
-          <p className="eyebrow">Cookverse recipe</p>
-          <h1 className="mt-2 flex items-center gap-3 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
-            <ChefHat className="size-8 shrink-0 text-orange-700" />{title}
-          </h1>
-          {recipe.servings && <p className="mt-4 inline-flex items-center gap-2 text-sm text-stone-600"><Users size={17} />{recipe.servings}</p>}
+    <article className="grid items-start gap-5 lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)]">
+      <aside className="space-y-5 lg:sticky lg:top-24">
+        {media ?? <RecipeImage recipe={recipe} />}
+        <NutritionPanel recipe={recipe} servings={servings} variant="compact" />
+      </aside>
+
+      <div className="min-w-0 space-y-5">
+        {header}
+        <RecipeSummaryCard
+          recipe={recipe}
+          servings={servings}
+          onServingsChange={setServings}
+          onSave={onSave}
+          isSaving={isSaving}
+          isSaved={isSaved}
+        />
+        <div className="grid items-start gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <IngredientChecklist ingredients={ingredients} servingFactor={servingFactor} showQuickSwaps={!hasAISubstitutions} />
+          <InstructionList steps={steps} />
         </div>
-      </header>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <section className="content-card p-5 sm:p-7">
-          <h2 className="text-xl font-semibold text-stone-900">Ingredients</h2>
-          {ingredients.length ? <ul className="mt-5 divide-y divide-stone-100">
-            {ingredients.map((ingredient, index) => {
-              const label = typeof ingredient === 'string'
-                ? ingredient
-                : `${ingredient.name}${ingredient.quantity ? ` - ${ingredient.quantity}` : ''}`;
-              return <li key={`${label}-${index}`} className="flex gap-3 py-3 text-sm leading-6 text-stone-700"><span className="mt-2 size-2 shrink-0 rounded-full bg-orange-500" />{label}</li>;
-            })}
-          </ul> : <p className="mt-4 text-sm text-stone-500">No ingredients listed yet.</p>}
-        </section>
-        <section className="content-card p-5 sm:p-7">
-          <h2 className="text-xl font-semibold text-stone-900">Instructions</h2>
-          {steps.length ? <ol className="mt-5 space-y-4">
-            {steps.map((step, index) => <li key={`${step}-${index}`} className="flex gap-3 text-sm leading-6 text-stone-700">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-orange-100 text-xs font-semibold text-orange-800">{index + 1}</span>
-              <span>{step}</span>
-            </li>)}
-          </ol> : <p className="mt-4 text-sm text-stone-500">No instructions listed yet.</p>}
-        </section>
+        <RecipeExtras recipe={recipe} />
       </div>
     </article>
   );
