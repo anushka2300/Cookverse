@@ -21,6 +21,17 @@ Set the backend health check path to `/health`. Configure the backend's runtime
 environment variables in Render; do not put their values in GitHub or this file.
 Make sure `CLIENT_URL` and the backend's allowed CORS origin match the frontend
 service's public URL.
+Set `USDA_FDC_API_KEY` on the backend to enable nutrition calculations. Keep this
+key out of the frontend environment and source control. For local development,
+add the key to `Backend/.env` and restart the backend. Request your key through
+the USDA FoodData Central API registration page.
+
+`GEMINI_API_KEY` powers the AI features (image to recipe, ingredient photo
+detection and pantry recipe suggestions). Two optional backend variables tune it:
+`GEMINI_MODEL` overrides the model name (defaults to the one in
+`Backend/services/aiService.js`) and `GEMINI_TIMEOUT_MS` sets the request timeout
+(default 45000). AI endpoints require a signed-in user and are rate limited to
+10 requests per minute per user.
 
 For the frontend Static Site, add a rewrite from `/*` to `/index.html` so
 client-side routes continue to work when opened directly or refreshed.

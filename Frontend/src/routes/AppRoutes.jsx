@@ -10,6 +10,7 @@ const FavoriteRecipePage = lazy(() => import('../wrapper/FavoriteRecipePage'));
 const GenerateRecipePage = lazy(() => import('../wrapper/GenerateRecipePage'));
 const HomePage = lazy(() => import('../wrapper/HomePage'));
 const LoginPage = lazy(() => import('../wrapper/LoginPage'));
+const PantryPage = lazy(() => import('../wrapper/PantryPage'));
 const RecipePage = lazy(() => import('../wrapper/RecipePage'));
 const SavedDishesPage = lazy(() => import('../wrapper/SavedDishesPage'));
 const SignupPage = lazy(() => import('../wrapper/SignupPage'));
@@ -35,6 +36,7 @@ export default function AppRoutes() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/community" element={<CommunityPage />} />
+          <Route path="/pantry" element={<PantryPage />} />
           <Route path="/:id" element={<RecipePage />} />
           <Route path="/saved/:id" element={<ProtectedRoute><SavedDishesPage /></ProtectedRoute>} />
           <Route path="/recipe/:userId/:dishId" element={<ProtectedRoute><FavoriteRecipePage /></ProtectedRoute>} />

@@ -11,7 +11,10 @@ async function request(path, options = {}) {
     : null;
 
   if (!response.ok) {
-    throw new Error(body?.message || body?.error || `Request failed (${response.status})`);
+    const error = new Error(body?.message || body?.error || `Request failed (${response.status})`);
+    error.status = response.status;
+    error.body = body;
+    throw error;
   }
 
   return body;
@@ -36,8 +39,8 @@ export const dishService = {
     const response = await request('/dish/getDish');
     return response.data || [];
   },
-  async generateNamedRecipe(id) {
-    const response = await request('/dish/generateRecipeName', jsonRequest('POST', { id }));
+  async generateNamedRecipe(id, dietaryPreference = 'both') {
+    const response = await request('/dish/generateRecipeName', jsonRequest('POST', { id, dietaryPreference }));
     return response.recipe;
   },
   async generateRecipe(formData) {
@@ -62,6 +65,24 @@ export const dishService = {
   },
 };
 
+export const aiService = {
+  async detectIngredients(formData) {
+    const response = await request('/ai/ingredients/detect', { method: 'POST', body: formData });
+    return response.ingredients || [];
+  },
+  async suggestRecipes({ ingredients, dietaryPreference, filters }) {
+    const response = await request('/ai/recipes/suggest', jsonRequest('POST', { ingredients, dietaryPreference, filters }));
+    return {
+      recipes: response.recipes || [],
+      unrecognizedIngredients: response.unrecognizedIngredients || [],
+    };
+  },
+  async recipeFromName({ dishName, dietaryPreference }) {
+    const response = await request('/ai/recipes/from-name', jsonRequest('POST', { dishName, dietaryPreference }));
+    return response.recipe;
+  },
+};
+
 export const communityService = {
   getPosts: () => request('/community/getpost'),
   createPost: (userId, formData) => request(`/community/addpost/${encodeURIComponent(userId)}`, {
@@ -72,4 +93,26 @@ export const communityService = {
     const response = await request(`/community/${encodeURIComponent(postId)}/like`, jsonRequest('POST', { userId }));
     return response.likes;
   },
+};
+
+export const reviewService = {
+  getReviews: (dishId) => request(`/reviews/${encodeURIComponent(dishId)}`),
+  submitReview: (dishId, formData) => request(`/reviews/${encodeURIComponent(dishId)}`, {
+    method: 'POST',
+    body: formData,
+  }),
+};
+
+export const nutritionService = {
+  calculate: (recipe, selectedServings, ingredientWeightOverrides = {}, ingredientSearchOverrides = {}) => request('/nutrition/calculate', jsonRequest('POST', {
+    recipeId: recipe._id,
+    recipe: {
+      ingredients: recipe.ingredients,
+      servings: recipe.servings,
+      servingsCount: recipe.servingsCount,
+    },
+    selectedServings,
+    ingredientWeightOverrides,
+    ingredientSearchOverrides,
+  })),
 };

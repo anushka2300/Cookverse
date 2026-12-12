@@ -2,6 +2,7 @@ const passport = require('passport');
 const router=require('express').Router();
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const { toPublicUser } = require('../helpers/publicUser');
 
  
 router.post('/signup',async(req,res)=>{
@@ -23,7 +24,7 @@ router.post('/signup',async(req,res)=>{
 })
 
 router.post('/login',passport.authenticate('local'),(req,res)=>{
-    res.json(req.user);
+    res.json(toPublicUser(req.user));
 })
 
 router.get('/google',passport.authenticate('google',{scope:['profile','email']}));
@@ -57,8 +58,7 @@ router.get('/logout', async (req, res, next) => {
 });
 
 router.get('/user', (req, res) => {
-  console.log("user in fetch:"+(req.user));
-  res.json(req.user || null);
+  res.json(toPublicUser(req.user));
 });
 
 module.exports=router;

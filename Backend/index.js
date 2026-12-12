@@ -15,6 +15,11 @@ const passport = require("passport");
 const session = require("express-session");
 require("./passport");
 
+app.set("trust proxy", 1);
+
+const isProduction =
+  process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+
 app.use(
   session({
     secret: process.env.SECRET_KEY,
@@ -26,13 +31,12 @@ app.use(
     }),
     cookie: {
       httpOnly: true,
-      secure: true,
-      sameSite: "none",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
       maxAge: 24 * 60 * 60 * 1000,
     },
   }),
 );
-app.set("trust proxy", 1);
 
 app.use(passport.initialize());
 app.use(passport.session());
@@ -47,9 +51,15 @@ app.use((req, res, next) => {
 const authRoute = require("./routes/auth");
 const dishRoute = require("./routes/dish");
 const communityRoute = require("./routes/community");
+const reviewsRoute = require("./routes/reviews");
+const nutritionRoute = require("./routes/nutrition");
+const aiRoute = require("./routes/ai");
 app.use("/auth", authRoute);
 app.use("/dish", dishRoute);
 app.use("/community", communityRoute);
+app.use("/reviews", reviewsRoute);
+app.use("/nutrition", nutritionRoute);
+app.use("/ai", aiRoute);
 app.use("/health", require("./routes/health"));
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
