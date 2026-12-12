@@ -13,4 +13,11 @@ describe('dietaryPreferences', () => {
     expect(matchesDietaryPreference(vegetarianRecipe, 'non-vegetarian')).toBe(false);
     expect(matchesDietaryPreference({}, 'vegetarian')).toBe(false);
   });
+
+  it('treats eggs as non-vegetarian but not eggplant, eggless items or plant-based meat', () => {
+    expect(getRecipeDietaryType({ ingredients: [{ name: 'Eggs' }, { name: 'Onion' }] })).toBe('non-vegetarian');
+    expect(getRecipeDietaryType({
+      ingredients: [{ name: 'Eggplant' }, { name: 'Eggless mayonnaise' }, { name: 'Plant-based meat' }],
+    })).toBe('vegetarian');
+  });
 });

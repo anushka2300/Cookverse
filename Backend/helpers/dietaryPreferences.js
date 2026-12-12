@@ -6,9 +6,9 @@ const VALID_PREFERENCES = new Set([
 ]);
 
 const ANIMAL_INGREDIENT_PATTERNS = [
-  /\b(?:beef|pork|chicken|turkey|duck|lamb|mutton|goat|veal|venison|bison)\b/i,
+  /\b(?:beef|pork|chicken|turkey|duck|lamb|mutton|goat|veal|venison|bison|meat|poultry)\b/i,
   /\b(?:bacon|ham|sausage|salami|pepperoni|prosciutto|lard|tallow|suet)\b/i,
-  /\b(?:fish|salmon|tuna|anchovies|sardines?|cod|haddock|halibut|pollock|tilapia|trout|mackerel|snapper|catfish|carp|bass)\b/i,
+  /\b(?:fish|salmon|tuna|anchov(?:y|ies)|sardines?|cod|haddock|halibut|pollock|tilapia|trout|mackerel|snapper|catfish|carp|bass)\b/i,
   /\b(?:shrimp|prawns?|crabs?|lobsters?|oysters?|mussels?|clams?|squids?|octopus|shellfish|seafood)\b/i,
   /\b(?:fish sauce|oyster sauce|shrimp paste|worcestershire|caesar dressing|gelatin|gelatine|bone broth|bone marrow|meat extract|animal rennet)\b/i,
 ];
@@ -62,6 +62,9 @@ function findNonVegetarianIngredients(ingredients) {
       if (/\bplant[- ]based meat\b/i.test(name)) {
         return false;
       }
+
+      // Eggs count as non-vegetarian, as most Indian vegetarians expect.
+      if (EGG_PATTERN.test(name)) return true;
 
       if (
         ANIMAL_INGREDIENT_PATTERNS.some((pattern) =>

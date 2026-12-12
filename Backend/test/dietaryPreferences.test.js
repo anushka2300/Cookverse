@@ -53,6 +53,14 @@ test("EGG_PATTERN matches egg ingredients without catching eggplant", () => {
   }
 });
 
-test("eggs do not make a recipe non-vegetarian", () => {
-  assert.equal(classifyRecipe([{ name: "Eggs" }, { name: "Onion" }]).type, "vegetarian");
+test("eggs make a recipe non-vegetarian, eggplant and eggless items do not", () => {
+  assert.equal(classifyRecipe([{ name: "Eggs" }, { name: "Onion" }]).type, "non-vegetarian");
+  assert.equal(classifyRecipe([{ name: "Eggplant" }, { name: "Eggless mayonnaise" }]).type, "vegetarian");
+});
+
+test("meat, poultry and anchovy are non-vegetarian", () => {
+  assert.deepEqual(
+    findNonVegetarianIngredients(["Minced meat", "Poultry", "Anchovy fillet", "Plant-based meat", "Paneer"]),
+    ["Minced meat", "Poultry", "Anchovy fillet"],
+  );
 });

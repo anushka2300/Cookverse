@@ -1,5 +1,5 @@
 const DIETARY_RULES = {
-  vegetarian: "Every ingredient must be vegetarian. Never include meat, poultry, fish, seafood, gelatin, animal rennet, meat/fish-based stock, broth, bouillon, dashi, Worcestershire sauce, fish sauce, oyster sauce, shrimp paste, or anchovies. Substitutions must also be vegetarian.",
+  vegetarian: "Every ingredient must be vegetarian. Never include meat, poultry, fish, seafood, eggs, gelatin, animal rennet, meat/fish-based stock, broth, bouillon, dashi, Worcestershire sauce, fish sauce, oyster sauce, shrimp paste, or anchovies. Substitutions must also be vegetarian.",
   "non-vegetarian": "Include at least one clearly named meat, poultry, or seafood ingredient; do not return an all-vegetarian recipe.",
   both: "Choose the practical recipe variant that best fits the request.",
 };

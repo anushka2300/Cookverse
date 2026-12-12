@@ -5,6 +5,9 @@ const NON_VEGETARIAN_PATTERNS = [
   /\b(?:fish sauce|oyster sauce|shrimp paste|worcestershire|caesar dressing|gelatin|gelatine|bone broth|bone marrow|meat extract|animal rennet)\b/i,
 ];
 
+// Eggs count as non-vegetarian, matching the backend.
+const EGG_PATTERN = /\b(?:egg|eggs|albumen)\b/i;
+const PLANT_BASED_MEAT_PATTERN = /\bplant[- ]based meat\b/i;
 const STOCK_PATTERN = /\b(?:stock|broth|bouillon|dashi)\b/i;
 const VEGETARIAN_STOCK_PATTERN = /\b(?:vegetable|mushroom|kombu|seaweed|plant[- ]based|vegan)\b/i;
 
@@ -21,8 +24,11 @@ export function getRecipeIngredients(recipe) {
 
 export function getNonVegetarianIngredients(recipe) {
   return getRecipeIngredients(recipe).filter((name) => (
-    NON_VEGETARIAN_PATTERNS.some((pattern) => pattern.test(name))
-    || (STOCK_PATTERN.test(name) && !VEGETARIAN_STOCK_PATTERN.test(name))
+    !PLANT_BASED_MEAT_PATTERN.test(name) && (
+      EGG_PATTERN.test(name)
+      || NON_VEGETARIAN_PATTERNS.some((pattern) => pattern.test(name))
+      || (STOCK_PATTERN.test(name) && !VEGETARIAN_STOCK_PATTERN.test(name))
+    )
   ));
 }
 
