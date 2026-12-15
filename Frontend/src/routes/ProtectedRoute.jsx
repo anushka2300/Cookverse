@@ -1,8 +1,10 @@
 import useAuth from '../hooks/useAuth';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
+import { buildLoginState } from '../utils/loginRedirect';
 import LoadingState from '../components/common/LoadingState';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, reason = 'Sign in to view that page.' }) => {
+  const location = useLocation();
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
@@ -10,7 +12,7 @@ const ProtectedRoute = ({ children }) => {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={buildLoginState(location, reason)} />;
   }
 
   return children;

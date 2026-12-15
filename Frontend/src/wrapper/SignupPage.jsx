@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChefHat, User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { authService } from '../services/api';
 import AuthLayout from '../layouts/AuthLayout';
 import Button from '../components/common/Button';
@@ -11,6 +11,7 @@ const Signup = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -18,7 +19,7 @@ const Signup = () => {
     setIsLoading(true);
     try {
       await authService.signup({ name, email, password });
-      navigate('/login', { state: { message: 'Account created. Sign in to get started.' } });
+      navigate('/login', { state: { from: location.state?.from, message: 'Account created. Sign in to get started.' } });
     } catch (error) {
       setError(error.message || 'Could not create your account. Please try again.');
     } finally {
@@ -132,7 +133,7 @@ const Signup = () => {
           <div className="mt-8 text-center">
             <p className="text-sm text-stone-600">
               Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-orange-700 hover:text-orange-800">
+              <Link to="/login" state={location.state} className="font-semibold text-orange-700 hover:text-orange-800">
                 Log In
               </Link>
             </p>

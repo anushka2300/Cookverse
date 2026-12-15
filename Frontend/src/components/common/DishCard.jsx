@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, ChefHat, Clock } from 'lucide-react';
 import { getRecipeDietaryType } from '../../utils/dietaryPreferences';
+import { getResizedImageUrl } from '../../utils/cloudinaryImage';
 import { getIngredientSubstitutions } from '../../utils/ingredientDiscovery';
 
 export default function DishCard({ dish, onSelect, actionLabel = 'View recipe', secondaryAction, matchDetails }) {
@@ -17,7 +18,7 @@ export default function DishCard({ dish, onSelect, actionLabel = 'View recipe', 
       <button type="button" className="block overflow-hidden text-left" onClick={() => onSelect(dish._id)} aria-label={`${actionLabel}: ${dish.strMeal}`}>
         {hasImage ? (
           <img
-            src={dish.strMealThumb}
+            src={getResizedImageUrl(dish.strMealThumb)}
             alt={dish.strMeal}
             loading="lazy"
             onError={() => setFailedImage(dish.strMealThumb)}

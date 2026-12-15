@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Carrot, Sparkles } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
 import useSaveFavorite from '../hooks/useSaveFavorite';
 import { aiService, dishService } from '../services/api';
@@ -11,6 +11,7 @@ import {
   matchesPantryFilters,
 } from '../utils/ingredientDiscovery';
 import { matchesDietaryPreference } from '../utils/dietaryPreferences';
+import { buildLoginState } from '../utils/loginRedirect';
 import DietaryPreferenceSelector from '../components/common/DietaryPreferenceSelector';
 import DishCard from '../components/common/DishCard';
 import FavoriteButton from '../components/common/FavoriteButton';
@@ -54,6 +55,7 @@ function SuggestionSkeletons() {
 export default function PantryPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const initialPreference = searchParams.get('dietaryPreference');
   const [dietaryPreference, setDietaryPreference] = useState(
@@ -223,7 +225,13 @@ export default function PantryPage() {
                 {isSuggesting ? 'Thinking...' : aiRecipes.length ? 'Suggest different recipes' : 'Suggest recipes'}
               </button>
             ) : (
-              <button type="button" className="button-primary" onClick={() => navigate('/login')}>Log in for AI ideas</button>
+              <button
+                type="button"
+                className="button-primary"
+                onClick={() => navigate('/login', { state: buildLoginState(location, 'Log in to get AI recipe ideas for your ingredients.') })}
+              >
+                Log in for AI ideas
+              </button>
             )}
           </div>
           {!hasIngredients && <p className="mt-4 text-sm text-stone-500">Add at least one ingredient to get suggestions.</p>}

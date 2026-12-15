@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Camera, Check } from 'lucide-react';
 import { aiService } from '../../services/api';
+import LoginLink from '../common/LoginLink';
 import { ACCEPTED_IMAGE_TYPES, getImageFileError } from '../../utils/imageFile';
 
 const CONFIDENCE_LABEL = { high: 'Clear', medium: 'Likely', low: 'Unsure' };
@@ -60,7 +60,7 @@ export default function IngredientPhotoDetector({ isSignedIn, onAddIngredients }
   if (!isSignedIn) {
     return (
       <p className="rounded-xl bg-stone-50 p-4 text-sm text-stone-600">
-        <Link to="/login" className="font-semibold text-orange-700 underline">Log in</Link> to scan a photo of your ingredients.
+        <LoginLink reason="Log in to scan a photo of your ingredients." className="font-semibold text-orange-700 underline">Log in</LoginLink> to scan a photo of your ingredients.
       </p>
     );
   }

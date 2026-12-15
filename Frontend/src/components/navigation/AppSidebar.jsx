@@ -8,7 +8,8 @@ const linkClassName = ({ isActive }) => (
 
 export default function AppSidebar() {
   const { user } = useAuth();
-  const favouritesPath = user?._id ? `/saved/${user._id}` : '/login';
+  // Signed-out visitors are sent to login by ProtectedRoute, then brought back to their favourites.
+  const favouritesPath = `/saved/${user?._id || 'me'}`;
 
   return (
     <aside className="app-sidebar" aria-label="Kitchen shortcuts">

@@ -3,6 +3,7 @@ import { ChefHat, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
 import { authService } from '../services/api';
+import { getLoginDestination } from '../utils/loginRedirect';
 import AuthLayout from '../layouts/AuthLayout';
 import Button from '../components/common/Button';
 
@@ -14,6 +15,7 @@ const Login = () => {
   const { setUser, fetchUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const destination = getLoginDestination(location.state);
 
   const handleLogin = async () => {
     setIsLoading(true);
@@ -21,10 +23,11 @@ const Login = () => {
     try {
       const user = await authService.login({ email, password });
       setUser(user);
-      navigate('/')
-
+      navigate(destination, { replace: true });
     } catch (error) {
-      setError(error.message || 'Sign in failed. Check your email and password.');
+      setError(error.status === 401
+        ? 'Incorrect email or password.'
+        : error.message || 'Sign in failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -41,7 +44,7 @@ const Login = () => {
       if (event.data === 'success') {
         try {
           await fetchUser();
-          navigate('/');
+          navigate(destination, { replace: true });
         } catch (loginError) {
           setError(loginError.message || 'Google sign in failed. Please try again.');
         } finally {
@@ -64,6 +67,7 @@ const Login = () => {
 
           <form className="space-y-5" onSubmit={(event) => { event.preventDefault(); handleLogin(); }}>
             {location.state?.message && <p role="status" className="feedback-success">{location.state.message}</p>}
+            {location.state?.reason && <p role="status" className="feedback-info">{location.state.reason}</p>}
             {error && <p role="alert" className="feedback-error">{error}</p>}
             <div className="relative">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
@@ -110,6 +114,10 @@ const Login = () => {
               </button>
             </div>
 
+            <div className="text-right text-sm">
+              <Link to="/forgot-password" state={location.state} className="font-semibold text-orange-700 hover:text-orange-800">Forgot password?</Link>
+            </div>
+
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? 'Signing in...' : 'Sign in'}
             </Button>
@@ -137,7 +145,7 @@ const Login = () => {
           <div className="mt-8 text-center">
             <p className="text-sm text-stone-600">
               Don't have an account?{' '}
-              <Link to="/signup" className="font-semibold text-orange-700 hover:text-orange-800">
+              <Link to="/signup" state={location.state} className="font-semibold text-orange-700 hover:text-orange-800">
                 Create an account
               </Link>
             </p>

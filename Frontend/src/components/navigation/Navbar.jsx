@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChefHat, Menu, Search, X } from "lucide-react";
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
+import LoginLink from "../common/LoginLink";
 import UserAvatar from "../common/UserAvatar";
 
 const Navbar = () => {
@@ -9,6 +10,8 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { user, logout, isLoading } = useAuth();
   const navigate = useNavigate();
+  // Signed-out visitors are sent to login by ProtectedRoute, then brought back to their favourites.
+  const favouritesPath = `/saved/${user?._id || 'me'}`;
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams.get("query") || "";
   const [searchText, setSearchText] = useState(searchQuery);
@@ -55,7 +58,7 @@ const Navbar = () => {
               <button onClick={handleLogout} className="button-quiet">Log out</button>
               <UserAvatar user={user} />
             </>
-          ) : <Link to="/login" className="button-primary">Log in</Link>)}
+          ) : <LoginLink className="button-primary">Log in</LoginLink>)}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -76,11 +79,11 @@ const Navbar = () => {
             <NavLink to="/generateRecipe" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Image to recipe</NavLink>
             <NavLink to="/about" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">About</NavLink>
             <NavLink to="/community" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Community</NavLink>
-            <NavLink to={user?._id ? `/saved/${user._id}` : '/login'} onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Favourites</NavLink>
+            <NavLink to={favouritesPath} onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Favourites</NavLink>
             <NavLink to="/generateRecipe" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Generate recipe</NavLink>
             {!isLoading && (user ? <>
               <button onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }} className="nav-link text-left">Log out</button>
-            </> : <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Log in</Link>)}
+            </> : <LoginLink onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Log in</LoginLink>)}
           </div>}
         </div>}
       </nav>

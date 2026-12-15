@@ -243,6 +243,7 @@ button:disabled {
   }
 
   .feedback-error,
+  .feedback-info,
   .feedback-success {
     border-radius: 0.7rem;
     padding: 0.75rem 0.9rem;
@@ -254,6 +255,12 @@ button:disabled {
     border: 1px solid #fecaca;
     background: #fef2f2;
     color: #b91c1c;
+  }
+
+  .feedback-info {
+    border: 1px solid #fed7aa;
+    background: #fff7ed;
+    color: #9a3412;
   }
 
   .feedback-success {

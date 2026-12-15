@@ -83,6 +83,11 @@ const HomePage = () => {
     [comparisonIds, data],
   );
 
+  const hasActiveFilters =
+    Boolean(searchQuery) ||
+    dietaryPreference !== "both" ||
+    Object.values(filters).some(Boolean);
+
   const updateFilter = (event) => {
     setFilters((current) => ({
       ...current,
@@ -342,12 +347,12 @@ const HomePage = () => {
         ) : (
           <EmptyState
             title={
-              searchQuery || Object.values(filters).some(Boolean)
+              hasActiveFilters
                 ? "No matching recipes"
                 : "Recipes are on their way"
             }
             description={
-              searchQuery || Object.values(filters).some(Boolean)
+              hasActiveFilters
                 ? "Try changing your search or clearing the filters."
                 : "There are no dishes to show right now. Please check back soon."
             }

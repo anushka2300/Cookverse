@@ -15,7 +15,8 @@ passport.use(new LocalStrategy({
 },
 async (email,password,done)=>{
     const existingUser=await User.findOne({email});
-    if(!existingUser ) return done(null,false);
+    // Google-only accounts have no password, and bcrypt throws when the hash is missing.
+    if(!existingUser?.password) return done(null,false);
     const isMatch=await bcrypt.compare(password,existingUser.password);
     return isMatch ? done(null,existingUser) : done(null,false);
 }

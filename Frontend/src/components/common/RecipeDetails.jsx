@@ -1,5 +1,6 @@
 import { ChefHat } from 'lucide-react';
 import useRecipeServings from '../../hooks/useRecipeServings';
+import { getResizedImageUrl } from '../../utils/cloudinaryImage';
 import NutritionPanel from './NutritionPanel';
 import RecipeSummaryCard from '../recipe/RecipeSummaryCard';
 import IngredientChecklist from '../recipe/IngredientChecklist';
@@ -12,7 +13,7 @@ function RecipeImage({ recipe }) {
   return (
     <div className="content-card overflow-hidden p-2">
       {image ? (
-        <img src={image} alt={title} className="aspect-[4/3] w-full rounded-xl bg-stone-100 object-cover" />
+        <img src={getResizedImageUrl(image, 800)} alt={title} className="aspect-[4/3] w-full rounded-xl bg-stone-100 object-cover" />
       ) : (
         <div className="grid aspect-[4/3] w-full place-items-center rounded-xl bg-orange-50 text-orange-300">
           <ChefHat size={44} aria-hidden="true" />
