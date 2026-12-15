@@ -33,8 +33,23 @@ detection and pantry recipe suggestions). Two optional backend variables tune it
 (default 45000). AI endpoints require a signed-in user and are rate limited to
 10 requests per minute per user.
 
-For the frontend Static Site, add a rewrite from `/*` to `/index.html` so
-client-side routes continue to work when opened directly or refreshed.
+Password reset emails are sent through Brevo's HTTP API. Set `BREVO_API_KEY` and
+`EMAIL_FROM` (a sender address verified in Brevo) on the backend. Reset links point
+to `CLIENT_URL`. Until these are set, "Forgot password" reports that it is unavailable.
+
+To add the non-vegetarian starter dishes, run `npm run seed:non-veg -- --apply`
+from `Backend` with `MONGODB_URL` pointing at the target database. Without
+`--apply` it only lists the dishes.
+
+**Required for the frontend Static Site:** without this rule every page except `/`
+returns 404 when opened directly or refreshed. In the Render dashboard, open the
+static site, choose **Redirects/Rewrites**, and add:
+
+| Source | Destination | Action |
+| --- | --- | --- |
+| `/*` | `/index.html` | Rewrite |
+
+Choose Rewrite, not Redirect, so the original URL is kept.
 
 ## Configure deploy hooks
 

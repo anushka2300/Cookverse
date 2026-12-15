@@ -1,4 +1,5 @@
 const router=require('express').Router();
+const mongoose=require('mongoose');
 const Community=require('../models/Community');
 const cloudinary=require('../cloudinary');
 const fileUpload = require('express-fileupload');
@@ -34,6 +35,20 @@ router.get('/getpost', async (req, res) => {
     res.json(posts);
   } catch (err) {
     res.status(500).json({ error: 'Could not fetch posts' });
+  }
+});
+
+router.get('/:id', async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(404).json({ message: 'Recipe not found' });
+  }
+  try {
+    const post = await Community.findById(req.params.id).populate('username', 'name');
+    if (!post) return res.status(404).json({ message: 'Recipe not found' });
+    return res.json(post);
+  } catch (err) {
+    console.error('Could not fetch community post:', err);
+    return res.status(500).json({ message: 'Could not load this recipe' });
   }
 });
 

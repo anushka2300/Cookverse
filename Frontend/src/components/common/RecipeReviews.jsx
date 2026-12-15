@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { reviewService } from '../../services/api';
+import { getResizedImageUrl } from '../../utils/cloudinaryImage';
 import LoadingState from './LoadingState';
+import LoginLink from './LoginLink';
 
 const initialForm = {
   rating: '5',
@@ -152,7 +153,7 @@ export default function RecipeReviews({ dishId }) {
           </form>
         ) : (
           <p className="mt-4 text-sm text-stone-600">
-            <Link to="/login" className="font-semibold text-orange-700 hover:text-orange-800">Sign in</Link> to rate and review this recipe.
+            <LoginLink reason="Sign in to rate and review this recipe." className="font-semibold text-orange-700 hover:text-orange-800">Sign in</LoginLink> to rate and review this recipe.
           </p>
         )}
 
@@ -173,7 +174,7 @@ export default function RecipeReviews({ dishId }) {
                     {review.wasSuccessful === false && ' · Needed adjustments'}
                   </p>
                   {review.notes && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-stone-700">{review.notes}</p>}
-                  {review.photoUrl && <img src={review.photoUrl} alt={`Cooking result shared by ${review.user?.name || 'a Cookverse member'}`} loading="lazy" className="mt-3 max-h-72 rounded-lg object-cover" />}
+                  {review.photoUrl && <img src={getResizedImageUrl(review.photoUrl)} alt={`Cooking result shared by ${review.user?.name || 'a Cookverse member'}`} loading="lazy" className="mt-3 max-h-72 rounded-lg object-cover" />}
                 </li>
               ))}
             </ul>

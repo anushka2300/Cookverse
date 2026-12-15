@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon index.js",
     "start": "node index.js",
+    "seed:non-veg": "node scripts/seedNonVegetarianDishes.js",
     "lint": "eslint .",
     "test": "node --test"
   },

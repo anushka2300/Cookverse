@@ -15,6 +15,7 @@ const {
   normalizeConfidence,
   parseIngredients,
 } = require("../helpers/recipeNormalization");
+const { getDishDietaryTags } = require("../helpers/catalogDietaryTags");
 const { RECIPE_SHAPE, recipeRules } = require("../helpers/recipePrompts");
 const { imageUploadMiddleware, takeSingleImage } = require("../middleware/imageUpload");
 const requireAuth = require("../middleware/requireAuth");
@@ -69,7 +70,8 @@ router.post("/addDish", requireAuth("Sign in to add a dish"), async (req, res) =
 
 router.get("/getDish", async (req, res) => {
   try {
-    const data = await Dish.find({ user: null });
+    const dishes = await Dish.find({ user: null }).lean();
+    const data = dishes.map((dish) => ({ ...dish, dietaryTags: getDishDietaryTags(dish) }));
     res.status(200).json({ message: "data received", data: data });
   } catch (err) {
     res.status(500).json({ error: err });

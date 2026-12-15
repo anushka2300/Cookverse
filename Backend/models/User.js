@@ -6,6 +6,8 @@ const userSchema = new mongoose.Schema({
   password: String,
   googleId: String,
   photo: String,
+  passwordResetTokenHash: { type: String, select: false },
+  passwordResetExpiresAt: { type: Date, select: false },
   savedDishes: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Dish' }]
 });
 

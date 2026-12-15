@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import useAuth from './useAuth';
 import useToast from './useToast';
 import { dishService } from '../services/api';
 import { buildFavoriteFormData } from '../utils/favoriteFormData';
+import { buildLoginState } from '../utils/loginRedirect';
 
 const recipeKey = (recipe) => (recipe?.name || recipe?.strMeal || '').trim().toLowerCase();
 
@@ -16,6 +17,7 @@ export default function useSaveFavorite() {
   const { user } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const [savedIds, setSavedIds] = useState(() => new Map());
   const [pendingKey, setPendingKey] = useState('');
   const pendingRef = useRef(false);
@@ -55,7 +57,7 @@ export default function useSaveFavorite() {
   const toggleFavorite = useCallback(async (recipe, image) => {
     if (!user) {
       showToast('Log in to save favourites.', 'error');
-      navigate('/login');
+      navigate('/login', { state: buildLoginState(location, 'Log in to save favourites.') });
       return;
     }
     const key = recipeKey(recipe);
@@ -73,7 +75,7 @@ export default function useSaveFavorite() {
     }
   // save/remove only close over stable setters and the values listed here.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, savedIds, showToast, user]);
+  }, [location, navigate, savedIds, showToast, user]);
 
   return {
     toggleFavorite,

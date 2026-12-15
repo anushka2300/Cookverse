@@ -30,6 +30,8 @@ export const authService = {
   getUser: () => request('/auth/user'),
   login: (credentials) => request('/auth/login', jsonRequest('POST', credentials)),
   signup: (details) => request('/auth/signup', jsonRequest('POST', details)),
+  forgotPassword: (email) => request('/auth/forgot-password', jsonRequest('POST', { email })),
+  resetPassword: (details) => request('/auth/reset-password', jsonRequest('POST', details)),
   logout: () => request('/auth/logout'),
   googleLoginUrl: `${API_BASE_URL}/auth/google`,
 };
@@ -85,6 +87,7 @@ export const aiService = {
 
 export const communityService = {
   getPosts: () => request('/community/getpost'),
+  getPost: (postId) => request(`/community/${encodeURIComponent(postId)}`),
   createPost: (userId, formData) => request(`/community/addpost/${encodeURIComponent(userId)}`, {
     method: 'POST',
     body: formData,

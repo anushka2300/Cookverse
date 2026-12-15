@@ -6,6 +6,10 @@ import { communityService } from '../services/api';
 import PageHeading from '../components/common/PageHeading';
 import LoadingState from '../components/common/LoadingState';
 import EmptyState from '../components/common/EmptyState';
+import LoginLink from '../components/common/LoginLink';
+import CommunityPhoto from '../components/community/CommunityPhoto';
+import { getLikeCount, parseCommunityRecipe } from '../utils/communityRecipe';
+
 const CommunityPage = () => {
   const { user, isLoading: isAuthLoading } = useAuth();
   const [posts, setPosts] = useState([]);
@@ -116,7 +120,7 @@ const CommunityPage = () => {
         {isAuthLoading ? <LoadingState label="Checking your account..." /> : !user && (
           <div className="content-card mx-auto mb-12 mt-6 flex max-w-3xl flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
             <p className="text-sm leading-6 text-stone-600">Sign in to share your own recipes and like community posts.</p>
-            <Link to="/login" className="button-primary">Sign in</Link>
+            <LoginLink reason="Sign in to share your own recipes." className="button-primary">Sign in</LoginLink>
           </div>
         )}
         {user && (
@@ -229,25 +233,14 @@ const CommunityPage = () => {
                 >
 
                   <div className="relative overflow-hidden">
-                    {post.photo ? (
-                      <img
-                        src={post.photo}
-                        alt={post.title}
-                        loading="lazy"
-                        className="h-56 w-full bg-stone-100 object-cover"
-                      />
-                    ) : (
-                      <div role="img" aria-label={`${post.title} photo unavailable`} className="grid h-56 place-items-center bg-orange-50 text-orange-700">
-                        <div className="flex flex-col items-center gap-2 text-sm"><ChefHat size={28} aria-hidden="true" />Photo unavailable</div>
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <CommunityPhoto photo={post.photo} title={post.title} />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                   </div>
 
 
                   <div className="p-6">
                     <h3 className="text-2xl font-bold text-gray-800 mb-3">
-                      {post.title}
+                      <Link to={`/community/${post._id}`} className="hover:text-orange-700">{post.title}</Link>
                     </h3>
 
                     <div className="flex items-center text-gray-600 mb-4">
@@ -258,13 +251,7 @@ const CommunityPage = () => {
                       </span>
                     </div>
 
-                    <p className="text-gray-700 mb-4 overflow-hidden" style={{
-                      display: '-webkit-box',
-                      WebkitLineClamp: 3,
-                      WebkitBoxOrient: 'vertical'
-                    }}>
-                      {post.recipe}
-                    </p>
+                    <p className="mb-4 line-clamp-3 text-gray-700">{parseCommunityRecipe(post.recipe).lines.join(' ')}</p>
 
                     <div className="flex items-center justify-between">
                       {user ? (
@@ -274,14 +261,15 @@ const CommunityPage = () => {
                           className="inline-flex items-center gap-2 text-sm text-stone-600 transition-colors hover:text-rose-600"
                         >
                           <Heart className="size-5" />
-                          <span>{Array.isArray(post.likes) ? post.likes.length : post.likes || 0} likes</span>
+                          <span>{getLikeCount(post)} likes</span>
                         </button>
                       ) : (
                         <div className="flex items-center gap-3 text-sm text-stone-600">
-                          <span>{Array.isArray(post.likes) ? post.likes.length : post.likes || 0} likes</span>
-                          <Link to="/login" className="font-medium text-orange-700 hover:text-orange-800">Sign in to like</Link>
+                          <span>{getLikeCount(post)} likes</span>
+                          <LoginLink reason="Sign in to like community recipes." className="font-medium text-orange-700 hover:text-orange-800">Sign in to like</LoginLink>
                         </div>
                       )}
+                      <Link to={`/community/${post._id}`} aria-label={`View recipe: ${post.title}`} className="text-sm font-semibold text-orange-700 hover:text-orange-800">View recipe</Link>
                     </div>
                   </div>
                 </div>
