@@ -42,7 +42,7 @@ export default function AppRoutes() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/community" element={<CommunityPage />} />
           <Route path="/community/:postId" element={<CommunityRecipePage />} />
-          <Route path="/pantry" element={<PantryPage />} />
+          <Route path="/pantry" element={<ProtectedRoute reason="Sign in to find recipes for the ingredients you have."><PantryPage /></ProtectedRoute>} />
           <Route path="/:id" element={<RecipePage />} />
           <Route path="/saved/:id" element={<ProtectedRoute reason="Sign in to see your favourites."><SavedDishesPage /></ProtectedRoute>} />
           <Route path="/recipe/:userId/:dishId" element={<ProtectedRoute reason="Sign in to open your saved recipes."><FavoriteRecipePage /></ProtectedRoute>} />

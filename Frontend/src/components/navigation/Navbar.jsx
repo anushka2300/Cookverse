@@ -48,11 +48,7 @@ const Navbar = () => {
        
 
         <div className="hidden items-center gap-3 lg:flex">
-          <form onSubmit={handleSearch} className="relative">
-            <label htmlFor="desktop-search" className="sr-only">Search dishes</label>
-            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-            <input id="desktop-search" type="search" name="query" placeholder="Search dishes" value={searchText} onChange={(event) => setSearchText(event.target.value)} className="field-control w-52 pl-9" />
-          </form>
+        
           {!isLoading && (user ? (
             <>
               <button onClick={handleLogout} className="button-quiet">Log out</button>
@@ -80,7 +76,6 @@ const Navbar = () => {
             <NavLink to="/about" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">About</NavLink>
             <NavLink to="/community" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Community</NavLink>
             <NavLink to={favouritesPath} onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Favourites</NavLink>
-            <NavLink to="/generateRecipe" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Generate recipe</NavLink>
             {!isLoading && (user ? <>
               <button onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }} className="nav-link text-left">Log out</button>
             </> : <LoginLink onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Log in</LoginLink>)}
