@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { ArrowUpRight, ChefHat, Clock } from 'lucide-react';
 import { getRecipeDietaryType } from '../../utils/dietaryPreferences';
 import { getResizedImageUrl } from '../../utils/cloudinaryImage';
+import { getRecipePhoto } from '../../utils/recipePhoto';
+import PhotoCredit from './PhotoCredit';
 import { getIngredientSubstitutions } from '../../utils/ingredientDiscovery';
 
 export default function DishCard({ dish, onSelect, actionLabel = 'View recipe', secondaryAction, matchDetails }) {
   const [failedImage, setFailedImage] = useState('');
-  const hasImage = Boolean(dish.strMealThumb) && failedImage !== dish.strMealThumb;
+  const photo = getRecipePhoto(dish);
+  const hasImage = Boolean(photo.url) && failedImage !== photo.url;
   const dietaryType = getRecipeDietaryType(dish);
   const cuisine = dish.cuisine || dish.strArea;
   const preparationTime = [dish.prepTimeMinutes, dish.cookTimeMinutes]
@@ -15,13 +18,14 @@ export default function DishCard({ dish, onSelect, actionLabel = 'View recipe', 
 
   return (
     <article className="content-card group flex h-full flex-col overflow-hidden">
-      <button type="button" className="block overflow-hidden text-left" onClick={() => onSelect(dish._id)} aria-label={`${actionLabel}: ${dish.strMeal}`}>
+      <div className="relative">
+      <button type="button" className="block w-full overflow-hidden text-left" onClick={() => onSelect(dish._id)} aria-label={`${actionLabel}: ${dish.strMeal}`}>
         {hasImage ? (
           <img
-            src={getResizedImageUrl(dish.strMealThumb)}
+            src={getResizedImageUrl(photo.url)}
             alt={dish.strMeal}
             loading="lazy"
-            onError={() => setFailedImage(dish.strMealThumb)}
+            onError={() => setFailedImage(photo.url)}
             className="aspect-[4/3] w-full bg-stone-100 object-cover transition duration-300 group-hover:scale-[1.03]"
           />
         ) : (
@@ -30,6 +34,8 @@ export default function DishCard({ dish, onSelect, actionLabel = 'View recipe', 
           </span>
         )}
       </button>
+      {hasImage && <PhotoCredit credit={photo.credit} className="absolute bottom-0 right-0 rounded-tl-lg bg-black/55 px-2 py-1 text-white" />}
+      </div>
       <div className="flex flex-1 flex-col p-4">
         <h2 className="truncate text-base font-semibold text-stone-900">{dish.strMeal}</h2>
         {dish.description && <p className="mt-1 line-clamp-2 text-sm leading-5 text-stone-600">{dish.description}</p>}

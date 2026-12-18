@@ -4,6 +4,12 @@ const dishSchema=new mongoose.Schema({
     strMeal:String,
     description:String,
     strMealThumb:String,
+    // Set when strMealThumb is an Unsplash photo, whose terms require crediting the photographer.
+    photoCredit: {
+        photographerName: String,
+        photographerUrl: String,
+        sourceUrl: String,
+    },
     idMeal:String,
     ingredients: [
         {

@@ -37,6 +37,11 @@ Password reset emails are sent through Brevo's HTTP API. Set `BREVO_API_KEY` and
 `EMAIL_FROM` (a sender address verified in Brevo) on the backend. Reset links point
 to `CLIENT_URL`. Until these are set, "Forgot password" reports that it is unavailable.
 
+Set `UNSPLASH_ACCESS_KEY` on the backend to show Unsplash photos on AI pantry
+recipes. Only the Access Key is needed, never the Secret Key, and it must not go in
+the frontend. Without it, those recipes show a placeholder. Unsplash photos are
+linked from Unsplash, not copied to Cloudinary, as Unsplash's API terms require.
+
 To add the non-vegetarian starter dishes, run `npm run seed:non-veg -- --apply`
 from `Backend` with `MONGODB_URL` pointing at the target database. Without
 `--apply` it only lists the dishes.

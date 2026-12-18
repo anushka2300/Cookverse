@@ -1,7 +1,11 @@
-/** Builds the multipart body POST /dish/save expects. The image is optional (pantry recipes have none). */
+/**
+ * Builds the multipart body POST /dish/save expects. The image is optional: pantry recipes
+ * send their Unsplash photo details instead, which the backend validates.
+ */
 export function buildFavoriteFormData(recipe, image) {
   const formData = new FormData();
   if (image) formData.append('image', image);
+  else if (recipe.photo) formData.append('photo', JSON.stringify(recipe.photo));
   formData.append('strMeal', recipe.name || recipe.strMeal || '');
   formData.append('description', recipe.description || '');
   formData.append('cuisine', recipe.cuisine || '');

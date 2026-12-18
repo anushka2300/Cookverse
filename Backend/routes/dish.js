@@ -22,6 +22,7 @@ const requireAuth = require("../middleware/requireAuth");
 const { createRateLimiter } = require("../middleware/rateLimit");
 const { generateJson, imagePart, sendAIError } = require("../services/aiService");
 const cloudinary = require("../cloudinary");
+const { parseSavedDishPhoto, reportPhotoDownload } = require("../services/dishPhotoService");
 
 router.use(imageUploadMiddleware);
 
@@ -233,6 +234,7 @@ router.post("/save/:id", requireAuth("Log in to save favourites"), async (req, r
       mealType,
       tips,
       substitutions,
+      photo,
     } = req.body;
 
     let ingre = [];
@@ -265,9 +267,11 @@ router.post("/save/:id", requireAuth("Log in to save favourites"), async (req, r
         .json({ message: "Dish already saved in favorites", dishId: alreadySaved._id });
     }
 
+    // A photo the user uploaded wins; otherwise keep the Unsplash photo shown with the recipe.
+    const unsplashPhoto = file ? null : parseSavedDishPhoto(photo);
     const strMealThumb = file
       ? (await cloudinary.uploader.upload(file.tempFilePath, { folder: "fav_dishes" })).secure_url
-      : undefined;
+      : unsplashPhoto?.url;
 
     const data = new Dish({
       strMeal,
@@ -289,8 +293,10 @@ router.post("/save/:id", requireAuth("Log in to save favourites"), async (req, r
       mealType: typeof mealType === "string" ? mealType : undefined,
       tips: parsedTips,
       substitutions: parsedSubstitutions,
+      photoCredit: unsplashPhoto?.credit,
     });
     await data.save();
+    if (unsplashPhoto?.downloadLocation) reportPhotoDownload(unsplashPhoto.downloadLocation);
     res.status(200).json({ message: "data saved", dishId: data._id });
   } catch (err) {
     console.error(err);
