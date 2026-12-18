@@ -4,6 +4,7 @@ const requireAuth = require("../middleware/requireAuth");
 const { createRateLimiter } = require("../middleware/rateLimit");
 const { imageUploadMiddleware, takeSingleImage } = require("../middleware/imageUpload");
 const { generateJson, imagePart, sendAIError } = require("../services/aiService");
+const { attachDishPhotos } = require("../services/dishPhotoService");
 const { RECIPE_SHAPE, recipeRules } = require("../helpers/recipePrompts");
 const { normalizeAIRecipe } = require("../helpers/recipeNormalization");
 const {
@@ -120,7 +121,7 @@ Return JSON only: {"unrecognizedIngredients": [], "recipes": [${RECIPE_SHAPE}]}`
       });
     }
     return res.status(200).json({
-      recipes,
+      recipes: await attachDishPhotos(recipes),
       unrecognizedIngredients,
       discardedCount: candidates.length - recipes.length,
     });

@@ -83,9 +83,14 @@ button:disabled {
     transition: color 140ms ease, background-color 140ms ease;
   }
 
-  .app-sidebar-link:hover,
-  .app-sidebar-link-active {
+  .app-sidebar-link:hover {
     background: #fff7ed;
+    color: #9a3412;
+  }
+
+  .app-sidebar-link-active,
+  .app-sidebar-link-active:hover {
+    background: #ffedd5;
     color: #9a3412;
   }
 
@@ -213,9 +218,15 @@ button:disabled {
     transition: color 140ms ease, background-color 140ms ease;
   }
 
-  .nav-link:hover,
-  .nav-link-active {
+  .nav-link:hover {
     background: #fff7ed;
+    color: #9a3412;
+  }
+
+  /* NavLink adds the "active" class to the link for the current page. */
+  .nav-link.active,
+  .nav-link.active:hover {
+    background: #ffedd5;
     color: #9a3412;
   }
 
