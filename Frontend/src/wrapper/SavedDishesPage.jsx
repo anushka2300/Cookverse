@@ -62,7 +62,7 @@ const SavedDish = () => {
 
   return (
     <div className="page-section">
-      <section className="site-container py-10 sm:py-14">
+      <section className="site-container py-2 sm:py-4">
         <PageHeading eyebrow="Your collection" title="Saved dishes" description="Recipes you have saved to come back to later." icon={Heart} />
         {actionError && <p role="alert" className="feedback-error mt-6">{actionError}</p>}
         {loading ? <LoadingState label="Loading saved dishes..." /> : loadError ? (

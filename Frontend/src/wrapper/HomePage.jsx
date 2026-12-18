@@ -179,12 +179,7 @@ const HomePage = () => {
           description="Browse recipes that match your selected dietary preference, then narrow them using the available recipe details."
           as="h2"
         />
-        <div className="content-card mt-6 p-5">
-          <DietaryPreferenceSelector
-            value={dietaryPreference}
-            onChange={setDietaryPreference}
-          />
-        </div>
+      
         {(filterOptions.categories.length > 0 ||
           filterOptions.cuisines.length > 0 ||
           filterOptions.dietaryTags.length > 0 ||

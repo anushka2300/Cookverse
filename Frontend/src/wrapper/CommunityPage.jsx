@@ -113,7 +113,7 @@ const CommunityPage = () => {
 
   return (
     <div className="page-section">
-      <div className="site-container py-10 sm:py-14">
+      <div className="site-container py-2 sm:py-4">
 
 
         <PageHeading eyebrow="Made by the community" title="Share a recipe" description="Add your own dish to the community kitchen." />
