@@ -10,6 +10,7 @@ const {
   hashResetToken,
 } = require('../helpers/passwordReset');
 const { createRateLimiter } = require('../middleware/rateLimit');
+const { SESSION_COOKIE_NAME, sessionCookieOptions } = require('../config/sessionCookie');
 const { isEmailConfigured, sendPasswordResetEmail } = require('../services/emailService');
 
 const passwordResetLimit = {
@@ -108,18 +109,20 @@ router.get('/google/callback',
 );
 
 
-router.get('/logout', async (req, res, next) => {
-  try {
-    req.logout(function(err) {
-      if (err) return next(err);
-      req.session.destroy(() => {
-        res.clearCookie('connect.sid');  
-        res.redirect(process.env.CLIENT_URL);
-      });
+// Answers with JSON, not a redirect: the frontend calls this with fetch, and following a
+// redirect to the frontend's own site fails CORS, so the browser never saw the logout succeed.
+router.get('/logout', (req, res) => {
+  req.logout((logoutError) => {
+    if (logoutError) {
+      console.error('Could not log out:', logoutError.message);
+      return res.status(500).json({ message: 'Could not log out. Please try again.' });
+    }
+    return req.session.destroy((destroyError) => {
+      if (destroyError) console.error('Could not remove the session:', destroyError.message);
+      res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);
+      return res.json({ message: 'Logged out' });
     });
-  } catch (err) {
-    next(err);
-  }
+  });
 });
 
 router.get('/user', (req, res) => {
