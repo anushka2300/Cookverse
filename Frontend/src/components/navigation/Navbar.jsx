@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChefHat, Menu, Search, X } from "lucide-react";
-import { Link, NavLink, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import MenuNavLink from "./MenuNavLink";
 import useAuth from "../../hooks/useAuth";
 import LoginLink from "../common/LoginLink";
 import UserAvatar from "../common/UserAvatar";
@@ -70,12 +71,12 @@ const Navbar = () => {
             <input id="mobile-search" type="search" name="query" placeholder="Search dishes" value={searchText} onChange={(event) => setSearchText(event.target.value)} className="field-control w-full pl-9" />
           </form>}
           {isMobileMenuOpen && <div className="flex flex-col gap-1 pb-1">
-            <NavLink to="/" end onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Discover</NavLink>
-            <NavLink to="/pantry" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Pantry</NavLink>
-            <NavLink to="/generateRecipe" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Image to recipe</NavLink>
-            <NavLink to="/about" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">About</NavLink>
-            <NavLink to="/community" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Community</NavLink>
-            <NavLink to={favouritesPath} onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Favourites</NavLink>
+            <MenuNavLink to="/" end onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Discover</MenuNavLink>
+            <MenuNavLink to="/pantry" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Pantry</MenuNavLink>
+            <MenuNavLink to="/generateRecipe" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Image to recipe</MenuNavLink>
+            <MenuNavLink to="/about" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">About</MenuNavLink>
+            <MenuNavLink to="/community" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Community</MenuNavLink>
+            <MenuNavLink to={favouritesPath} onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Favourites</MenuNavLink>
             {!isLoading && (user ? <>
               <button onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }} className="nav-link text-left">Log out</button>
             </> : <LoginLink onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Log in</LoginLink>)}

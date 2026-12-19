@@ -17,8 +17,7 @@ require("./passport");
 
 app.set("trust proxy", 1);
 
-const isProduction =
-  process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+const { sessionCookieOptions } = require("./config/sessionCookie");
 
 app.use(
   session({
@@ -30,9 +29,7 @@ app.use(
       ttl: 24 * 60 * 60,
     }),
     cookie: {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: isProduction ? "none" : "lax",
+      ...sessionCookieOptions,
       maxAge: 24 * 60 * 60 * 1000,
     },
   }),
